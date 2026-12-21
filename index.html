@@ -1,591 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
-<title>߀.ws — zero</title>
-<meta name="description" content="߀.ws — N'Ko digit zero (U+07C0). xn--bsb.ws">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23f4f4f5' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<title>Zero</title>
 <style>
-  @font-face {
-    font-family: "Noto Sans NKo";
-    src: url("NotoSansNKo.subset.woff2") format("woff2");
-    font-display: swap;
-  }
-
-  :root {
-    --bg: #040405;
-    --fg: #f5f5f6;
-    --muted: #7c7c86;
-    --dim: #3a3a42;
-    --violet: #8b5cf6;
-    --ice: #b9f3ff;
-    --mx: 50%;
-    --my: 45%;
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body {
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  pre {
     margin: 0;
-    width: 100%;
-    min-height: 100%;
-    background: var(--bg);
-    color: var(--fg);
-    overflow: hidden;
-    overscroll-behavior: none;
-  }
-
-  body {
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  canvas#field {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    z-index: 0;
-  }
-
-  .spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      radial-gradient(600px circle at var(--mx) var(--my), rgba(139, 92, 246, 0.10), transparent 55%),
-      radial-gradient(340px circle at var(--mx) var(--my), rgba(185, 243, 255, 0.055), transparent 60%);
-    transition: background 0.15s linear;
-  }
-
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0.055;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: screen;
-  }
-
-  .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.72) 100%);
-  }
-
-  .stage {
-    position: relative;
-    z-index: 4;
-    min-height: 100svh;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding: clamp(18px, 4vw, 34px);
-  }
-
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
+    color: #fff;
+    background: #000;
+    font-family: "Cascadia Mono", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: 0;
+    white-space: pre;
+    text-align: left;
     user-select: none;
-  }
-
-  .top .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    margin-right: 8px;
-    background: var(--ice);
-    box-shadow: 0 0 10px var(--ice);
-    animation: breathe 3.2s ease-in-out infinite;
-    vertical-align: 1px;
-  }
-
-  .top .right { text-align: right; }
-
-  .hero {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(18px, 3.2vh, 34px);
-    align-self: center;
-    justify-self: center;
-    width: 100%;
-    padding: 10px 0 26px;
-    user-select: none;
-  }
-
-  .orb {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: clamp(8px, 2vw, 26px);
-  }
-
-  .orb::before {
-    content: "";
-    position: absolute;
-    width: clamp(220px, 47vw, 470px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.075), transparent 58%),
-      radial-gradient(circle at 50% 55%, rgba(139, 92, 246, 0.12), transparent 68%);
-    filter: blur(6px);
-    animation: breathe 5s ease-in-out infinite;
-  }
-
-  .ring {
-    position: absolute;
-    width: clamp(230px, 49vw, 490px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    pointer-events: none;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      rgba(185, 243, 255, 0.34) 42deg,
-      rgba(139, 92, 246, 0.42) 90deg,
-      transparent 165deg,
-      transparent 230deg,
-      rgba(255, 255, 255, 0.16) 285deg,
-      transparent 340deg
-    );
-    -webkit-mask: radial-gradient(circle, transparent calc(50% - 1.2px), #000 calc(50% - 0.8px), #000 50%, transparent calc(50% + 0.8px));
-    mask: radial-gradient(circle, transparent calc(50% - 1.2px), #000 calc(50% - 0.8px), #000 50%, transparent calc(50% + 0.8px));
-    animation: spin 22s linear infinite;
-    opacity: 0.82;
-  }
-
-  .ring.outer {
-    width: clamp(268px, 57vw, 566px);
-    opacity: 0.22;
-    animation: spin-reverse 46s linear infinite;
-  }
-
-  .domain {
-    position: relative;
-    display: inline-flex;
-    align-items: baseline;
-    direction: ltr;
-    line-height: 0.82;
-    white-space: nowrap;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  .domain .glyph {
-    font-family: "Noto Sans NKo", "Segoe UI", sans-serif;
-    font-size: clamp(8.5rem, 31vw, 19rem);
-    font-weight: 400;
-    color: #fafafa;
-    text-shadow:
-      0 0 18px rgba(255, 255, 255, 0.22),
-      0 0 70px rgba(255, 255, 255, 0.10),
-      0 0 150px rgba(139, 92, 246, 0.22);
-  }
-
-  .domain .tld {
-    font-size: clamp(2.1rem, 7.4vw, 5.2rem);
-    font-weight: 500;
-    letter-spacing: -0.045em;
-    color: #9f9fa9;
-    margin-left: clamp(2px, 0.6vw, 8px);
-    transform: translateY(-0.06em);
-    text-shadow: 0 0 28px rgba(185, 243, 255, 0.12);
-  }
-
-  .meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-  }
-
-  .eyebrow {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: clamp(10px, 2.5vw, 12px);
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .eyebrow b {
-    color: #d4d4d8;
-    font-weight: 500;
-  }
-
-  .chip {
-    appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: rgba(255, 255, 255, 0.035);
-    color: #a1a1aa;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    padding: 8px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    touch-action: manipulation;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .chip .mark {
-    color: var(--ice);
-    opacity: 0.7;
-    font-size: 11px;
-  }
-
-  .chip:hover, .chip:focus-visible {
-    border-color: rgba(185, 243, 255, 0.36);
-    color: #e4e4e7;
-    background: rgba(185, 243, 255, 0.055);
-    outline: none;
-    transform: translateY(-1px);
-  }
-
-  .chip:active { transform: translateY(0) scale(0.985); }
-
-  .chip.copied {
-    border-color: rgba(185, 243, 255, 0.55);
-    color: #f4fdff;
-  }
-
-  .foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--dim);
-    user-select: none;
-  }
-
-  .foot .hint { color: #2f2f37; transition: color 0.4s ease; }
-
-  .foot .clock { white-space: nowrap; }
-
-  .ripple {
-    position: fixed;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1px solid rgba(245, 245, 246, 0.65);
-    pointer-events: none;
-    z-index: 5;
-    transform: translate(-50%, -50%) scale(0.4);
-    animation: ripple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: clamp(54px, 9vh, 82px);
-    transform: translate(-50%, 12px);
-    z-index: 6;
-    padding: 8px 14px;
-    border-radius: 999px;
-    background: rgba(20, 20, 24, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: #d4d4d8;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-  .pulse .domain { transform: scale(1.035); }
-  .pulse .orb::before { animation-duration: 0.9s; }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes spin-reverse { to { transform: rotate(-360deg); } }
-
-  @keyframes breathe {
-    0%, 100% { opacity: 0.55; }
-    50% { opacity: 1; }
-  }
-
-  @keyframes ripple {
-    to { transform: translate(-50%, -50%) scale(14); opacity: 0; }
-  }
-
-  @media (max-width: 560px) {
-    .top { font-size: 9.5px; letter-spacing: 0.14em; }
-    .foot { font-size: 9px; letter-spacing: 0.12em; }
-    .foot .hint { display: none; }
-    .chip { font-size: 11px; padding: 7px 11px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ring, .orb::before, .top .dot { animation: none; }
-    .domain { transition: none; }
-    .ripple { animation-duration: 0.01s; }
+    font-size: 16px;
   }
 </style>
 </head>
 <body>
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="spotlight" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-
-<main class="stage">
-  <header class="top">
-    <div><span class="dot"></span>N'Ko digit zero</div>
-    <div class="right">U+07C0 · .ws</div>
-  </header>
-
-  <section class="hero" aria-label="߀.ws">
-    <div class="orb">
-      <div class="ring outer" aria-hidden="true"></div>
-      <div class="ring" aria-hidden="true"></div>
-      <h1 class="domain" id="domain">
-        <span class="glyph">߀</span><span class="tld">.ws</span>
-      </h1>
-    </div>
-
-    <div class="meta">
-      <div class="eyebrow">zero is everything <span aria-hidden="true">·</span> <b>xn--bsb.ws</b></div>
-      <button class="chip" id="copy" type="button" aria-label="Copy punycode xn--bsb.ws">
-        <span class="mark">⧉</span><span id="copyLabel">copy xn--bsb.ws</span>
-      </button>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="hint">tap anywhere · press z</div>
-    <div class="clock" id="clock">--:--:--</div>
-  </footer>
-</main>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<pre id="art">  &#x27;X$ZQM0@Q@QOOW*QO*W
+ =MMx%Nx#@00W;O&amp;##-WQ
+  8@8%~&amp;XM+O&amp;$&amp;=.Z%*+
+             %,~-0=N
+           $$*@X%Z+          #Q&amp;=~WO+         NN8,=  Zx$#@       =@*NW+&#x27;@=
+          +Q&amp;-WM&#x27;          M@#0@#W0XZN#       Qx#..%&#x27;QO-OW     W&amp;8;0=*~QN.O@*
+         -x8@8%8         W$%W@00=+==$@W&#x27;%     #-ZXNNXO&amp;&amp;-&#x27;   +Z;QO-.O#$:;#:~$0
+       @x:x&amp;Qx          @8*=~%      +*8MW     Q%OX%~+        x*~O##      ~-.8&amp;=
+      :x8%O@#           ~XN@@        $&amp;O+8    :NNxN:        O%Q~W%        %Z00N,
+     x8~@-#=            @~X#0W&amp;N$&amp;..W~W0Q8    *X%#+*        N$Q~.         +;ZN~X
+   *NMW,*~              ~O#MO$Z0,X=,Qx&amp;@$8    %&amp;:x@         W08*N          -@x@#
+  .~*MO-N               W0@&amp;0                 +*N;-         WOQ~;$        xN:W08
+&amp;Z&amp;#M@##                &amp;O;X*%      %-W=+     &amp;=&amp;.@         =O*==M       +OW&#x27;&amp;0
++*#@:+#&amp;#W#W&amp;.-W-0=$0~   888%MQ#   08M=NO     OQ&amp;x+          %QQ@8#.@#@0W0$=8Q
+&amp;+#8x+@~NX*0x&#x27;0W&amp;+X8Qx    #Z~~x8+=+@*8&amp;&amp;      #$OXM            MW0-@-=Q0@*WOQ
+#W@W@X&amp;-@X.*;=M@#+$#MO      +Q-O%-#x$@        WW@@-              %ZO%x$=+0+</pre>
 <script>
 (() => {
-  const canvas = document.getElementById("field");
-  const ctx = canvas.getContext("2d");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w = 0, h = 0, dpr = 1;
-  let pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
-  let stars = [];
-  let bursts = [];
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    makeStars();
+  const pre = document.getElementById("art");
+  function fit() {
+    const padX = window.innerWidth < 640 ? 8 : 24;
+    const padY = window.innerWidth < 640 ? 8 : 24;
+    const maxW = window.innerWidth - padX * 2;
+    const maxH = window.innerHeight - padY * 2;
+    pre.style.fontSize = "100px";
+    const w = pre.scrollWidth;
+    const h = pre.scrollHeight;
+    if (!w || !h) return;
+    const size = Math.max(2, Math.floor(Math.min((maxW / w) * 100, (maxH / h) * 100) * 100) / 100);
+    pre.style.fontSize = size + "px";
   }
-
-  function makeStars() {
-    const count = Math.round(Math.min(150, Math.max(55, (w * h) / 14500)));
-    stars = Array.from({ length: count }, () => {
-      const depth = 0.25 + Math.random() * 0.75;
-      return {
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 0.35 + Math.random() * 1.15 * depth,
-        depth,
-        vx: (Math.random() - 0.5) * 0.045 * depth,
-        vy: (Math.random() - 0.5) * 0.045 * depth,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.25 + Math.random() * 0.9,
-        bright: 0.18 + Math.random() * 0.42,
-      };
-    });
-  }
-
-  function spawnBurst(x, y, n = 26) {
-    if (reduced) return;
-    for (let i = 0; i < n; i++) {
-      const a = (Math.PI * 2 * i) / n + Math.random() * 0.45;
-      const sp = 0.7 + Math.random() * 2.6;
-      bursts.push({
-        x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp,
-        life: 1,
-        decay: 0.012 + Math.random() * 0.018,
-        size: 0.8 + Math.random() * 1.8,
-      });
-    }
-  }
-
-  function frame(t) {
-    pointer.x += (pointer.tx - pointer.x) * 0.055;
-    pointer.y += (pointer.ty - pointer.y) * 0.055;
-
-    ctx.clearRect(0, 0, w, h);
-
-    // faint horizon haze
-    const haze = ctx.createRadialGradient(w / 2, h * 0.56, 0, w / 2, h * 0.56, Math.max(w, h) * 0.58);
-    haze.addColorStop(0, "rgba(139, 92, 246, 0.055)");
-    haze.addColorStop(0.45, "rgba(80, 60, 160, 0.022)");
-    haze.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = haze;
-    ctx.fillRect(0, 0, w, h);
-
-    const time = t * 0.001;
-    const ox = (pointer.x - 0.5) * 34;
-    const oy = (pointer.y - 0.5) * 22;
-
-    for (const s of stars) {
-      if (!reduced) {
-        s.x += s.vx;
-        s.y += s.vy;
-        if (s.x < -4) s.x = w + 4;
-        if (s.x > w + 4) s.x = -4;
-        if (s.y < -4) s.y = h + 4;
-        if (s.y > h + 4) s.y = -4;
-      }
-      const tw = 0.62 + 0.38 * Math.sin(time * s.speed + s.phase);
-      const px = s.x + ox * s.depth;
-      const py = s.y + oy * s.depth;
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(226, 232, 255, ${(s.bright * tw).toFixed(3)})`;
-      ctx.arc(px, py, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    for (let i = bursts.length - 1; i >= 0; i--) {
-      const b = bursts[i];
-      b.x += b.vx;
-      b.y += b.vy;
-      b.vx *= 0.984;
-      b.vy *= 0.984;
-      b.vy += 0.004;
-      b.life -= b.decay;
-      if (b.life <= 0) {
-        bursts.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(200, 235, 255, ${(b.life * 0.72).toFixed(3)})`;
-      ctx.arc(b.x, b.y, b.size * b.life, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    requestAnimationFrame(frame);
-  }
-
-  window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", (e) => {
-    const nx = e.clientX / w;
-    const ny = e.clientY / h;
-    pointer.tx = nx;
-    pointer.ty = ny;
-    document.documentElement.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
-    document.documentElement.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
-  }, { passive: true });
-
-  // ripples on tap/click
-  window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button")) return;
-    const el = document.createElement("span");
-    el.className = "ripple";
-    el.style.left = e.clientX + "px";
-    el.style.top = e.clientY + "px";
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 950);
-  }, { passive: true });
-
-  const toast = document.getElementById("toast");
-  let toastTimer = null;
-  function notify(text) {
-    toast.textContent = text;
-    toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
-  }
-
-  const copyBtn = document.getElementById("copy");
-  const copyLabel = document.getElementById("copyLabel");
-  async function copyPunycode() {
-    const text = "xn--bsb.ws";
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { ok = document.execCommand("copy"); } catch { ok = false; }
-      ta.remove();
-    }
-    copyBtn.classList.toggle("copied", ok);
-    copyLabel.textContent = ok ? "copied" : text;
-    notify(ok ? "copied xn--bsb.ws" : "xn--bsb.ws");
-    if (ok) {
-      setTimeout(() => {
-        copyBtn.classList.remove("copied");
-        copyLabel.textContent = "copy xn--bsb.ws";
-      }, 1600);
-    }
-  }
-  copyBtn.addEventListener("click", copyPunycode);
-
-  // 'z' easter egg
-  const hero = document.querySelector(".hero");
-  window.addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() !== "z" || e.metaKey || e.ctrlKey || e.altKey) return;
-    const rect = document.getElementById("domain").getBoundingClientRect();
-    spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
-    document.body.classList.remove("pulse");
-    void document.body.offsetWidth;
-    document.body.classList.add("pulse");
-    setTimeout(() => document.body.classList.remove("pulse"), 520);
-  });
-
-  function tickClock() {
-    const d = new Date();
-    const p = (n) => String(n).padStart(2, "0");
-    document.getElementById("clock").textContent =
-      `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
-  }
-  tickClock();
-  setInterval(tickClock, 1000);
-
-  resize();
-  requestAnimationFrame(frame);
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", () => setTimeout(fit, 120));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
